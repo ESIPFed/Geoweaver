@@ -6,6 +6,7 @@ import com.gw.tools.HostTool;
 import com.gw.tools.UserTool;
 import com.gw.utils.BaseTool;
 import com.gw.utils.BeanTool;
+import com.gw.utils.GeoweaverSettings;
 import com.gw.utils.H2StartupCompaction;
 import com.gw.utils.SharedDatabaseCheck;
 import com.gw.utils.JavaRuntimeRequirements;
@@ -65,6 +66,7 @@ public class GeoweaverApplication {
                 .bannerMode(Banner.Mode.OFF)
                 // Same database settings as the server, so either one can hold the shared file.
                 .listeners(
+                    GeoweaverSettings.listener(),
                     new SharedDatabaseCheck(),
                     (ApplicationListener<ApplicationEnvironmentPreparedEvent>)
                         e -> H2StartupCompaction.enableCompression(e.getEnvironment()))
@@ -93,7 +95,9 @@ public class GeoweaverApplication {
         new SpringApplicationBuilder(GeoweaverApplication.class)
             .bannerMode(Banner.Mode.OFF)
             // Shrink an oversized embedded H2 file before the connection pool opens it.
-            .listeners(new SharedDatabaseCheck(), new H2StartupCompaction())
+            // GeoweaverSettings first, so run-log and run-control settings in
+            // ~/geoweaver/application.properties apply (not only -D flags and environment variables).
+            .listeners(GeoweaverSettings.listener(), new SharedDatabaseCheck(), new H2StartupCompaction())
             .run(args);
       } catch (RuntimeException e) {
         String inUse = databaseInUse(e);

@@ -164,9 +164,7 @@ public final class RunLogStore {
   }
 
   private static String setting(String property, String env) {
-    String v = System.getProperty(property);
-    if (v == null || v.isBlank()) v = System.getenv(env);
-    return v == null || v.isBlank() ? null : v.trim();
+    return GeoweaverSettings.get(property, env);
   }
 
   static boolean isSafeId(String historyId) {

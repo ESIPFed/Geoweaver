@@ -46,9 +46,8 @@ public class LogFlushThrottle {
   }
 
   static long configuredIntervalMs() {
-    String value = System.getProperty("geoweaver.log.flush.ms");
-    if (value == null || value.isBlank()) value = System.getenv("GEOWEAVER_LOG_FLUSH_MS");
-    if (value == null || value.isBlank()) return DEFAULT_INTERVAL_MS;
+    String value = GeoweaverSettings.get("geoweaver.log.flush.ms", "GEOWEAVER_LOG_FLUSH_MS");
+    if (value == null) return DEFAULT_INTERVAL_MS;
     try {
       return Math.max(0, Long.parseLong(value.trim()));
     } catch (NumberFormatException e) {

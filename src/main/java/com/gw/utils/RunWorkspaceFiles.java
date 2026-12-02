@@ -99,8 +99,7 @@ public final class RunWorkspaceFiles {
   }
 
   private static boolean keepFiles() {
-    String v = System.getProperty("geoweaver.keep.run.files");
-    if (v == null || v.isBlank()) v = System.getenv("GEOWEAVER_KEEP_RUN_FILES");
-    return v != null && v.trim().equalsIgnoreCase("true");
+    String v = GeoweaverSettings.get("geoweaver.keep.run.files", "GEOWEAVER_KEEP_RUN_FILES");
+    return v != null && v.equalsIgnoreCase("true");
   }
 }
