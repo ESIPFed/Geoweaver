@@ -59,9 +59,8 @@ public final class RunStopRequests {
   private RunStopRequests() {}
 
   public static File directory() {
-    String dir = System.getProperty("geoweaver.run.control.dir");
-    if (dir == null || dir.isBlank()) dir = System.getenv("GEOWEAVER_RUN_CONTROL_DIR");
-    if (dir == null || dir.isBlank()) {
+    String dir = GeoweaverSettings.get("geoweaver.run.control.dir", "GEOWEAVER_RUN_CONTROL_DIR");
+    if (dir == null) {
       dir = System.getProperty("user.home") + File.separator + "geoweaver" + File.separator + "run-control";
     }
     return new File(dir);
