@@ -11,6 +11,10 @@
 3. Upgrade via Python or JAR (below).
 4. If the database fails to open after the jump, use [Complex Upgrade (Database Migration)](#complex-upgrade-database-migration).
 
+### Behavior changes in 3.3.3
+
+- **Run-log settings in `~/geoweaver/application.properties` now work.** `geoweaver.run.log.dir`, `geoweaver.run.log.db.limit.kb`, `geoweaver.run.log.max.mb`, `geoweaver.min.free.mb`, `geoweaver.run.control.dir`, `geoweaver.log.flush.ms` and `geoweaver.keep.run.files` were read only from `-D` flags and environment variables, so a value in that file was ignored and long run logs went to `~/geoweaver/run-logs` in the home folder. Each setting is now looked up as a `-D` flag, then an environment variable, then in `~/geoweaver/application.properties`. If you set one of them in that file, logs written from now on follow it; move earlier log files there yourself while Geoweaver is stopped.
+
 ### Behavior changes in 3.3.2
 
 This is a security release. **Upgrade every Geoweaver 3.3.1 and earlier**, especially servers that other computers can reach.
